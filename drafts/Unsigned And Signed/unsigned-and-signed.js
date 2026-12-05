@@ -1,0 +1,133 @@
+
+function absBigInt(num) {
+	return num < 0n ? -num : num;
+}
+
+function withinRange(decimal, maxValue, minValue) {
+	return decimal <= maxValue && decimal >= minValue;
+}
+
+function canBeRepresentedAsOnesComplement(decimal, dataSize) {
+	const maxValue = 2n ** BigInt(dataSize - 1) - 1n;
+	return withinRange(decimal, maxValue, -maxValue);
+}
+
+function canBeRepresentedAsSignAndMagnitude(decimal, dataSize) {
+	return canBeRepresentedAsOnesComplement(decimal, dataSize)
+}
+
+function canBeRepresentedAsTwosComplement(decimal, dataSize) {
+	const maxValue = 2n ** BigInt(dataSize - 1) - 1n;
+	return withinRange(decimal, maxValue, -(maxValue + 1n));
+}
+
+function canBeRepresentedAsUnsigned(decimal, dataSize) {
+	return withinRange(decimal, 2n ** BigInt(dataSize) - 1n, 0n);
+}
+
+function doRepeatedDivision(value) {
+	if (value === 0n) 
+		return "0";
+	let bits = "";
+	while (value > 0n) {
+		bits = String(value % 2n) + bits; 
+		value = value / 2n;
+	}
+	return bits;
+}
+
+function toBinary(value, width) {
+	return doRepeatedDivision(value).padStart(width, "0");
+}
+
+function invertBits(bits) {
+  return [...bits].map((b) => (b === "0" ? "1" : "0")).join("");
+}
+
+function convertToUnsigned(decimal, dataSize) {
+	return toBinary(decimal, dataSize);
+}
+
+function convertToSignAndMagnitude(decimal, dataSize) {
+	const sign = decimal < 0n ? "1" : "0";
+	return sign + toBinary(absBigInt(decimal), dataSize - 1);
+}
+
+function convertToOnesComplement(decimal, dataSize) {
+	if (decimal >= 0n) 
+		return toBinary(decimal, dataSize);
+	return invertBits(toBinary(absBigInt(decimal), dataSize));
+}
+
+function convertToTwosComplement(decimal, dataSize) {
+	if (decimal >= 0n) 
+		return toBinary(decimal, dataSize);
+	return toBinary(decimal + (1n << BigInt(dataSize)), dataSize);
+}
+
+const form = document.getElementById("conversion-form");
+const warningsDiv = document.getElementById("warnings-div");
+const resultDiv = document.getElementById("result-div");
+
+function render(results, warnings) {
+	warningsDiv.replaceChildren(
+		...warnings.map((w) => {
+			const p = document.createElement("p");
+			p.textContent = w;
+			return p;
+		})
+	);
+	resultDiv.replaceChildren(
+		...results.map(({ label, bits }) => {
+			const p = document.createElement("p");
+			p.textContent = `${label}: ${bits}`;
+			return p;
+		})
+	);
+}
+
+form.addEventListener("submit", (event) => {
+  	event.preventDefault();
+
+  	const formData = new FormData(form);
+  	const decimalStr = String(formData.get("decimal")).trim();
+  	const sizeStr = String(formData.get("data-size")).trim();
+
+  	const warnings = [];
+  	const results = [];
+
+  	// Check if the number is above 2 first
+  	if (Number(sizeStr) < 2) {
+    	warnings.push("The data size must be a whole number of at least 2.");
+  	}
+
+	// Check if it is a whole number as stuff like 5.0 is still accepted
+	if (!/^-?\d+$/.test(decimalStr)) {
+		warnings.push("The decimal must be a whole number.");
+	}
+
+  	if (warnings.length > 0) {
+    	render(results, warnings);
+    	return;
+  	}
+
+  	const decimal = BigInt(decimalStr);
+  	const dataSize = Number(sizeStr);
+
+  	const representations = [
+		["Unsigned", canBeRepresentedAsUnsigned, convertToUnsigned],
+		["Sign and magnitude", canBeRepresentedAsSignAndMagnitude, convertToSignAndMagnitude],
+		["One's complement", canBeRepresentedAsOnesComplement, convertToOnesComplement],
+		["Two's complement", canBeRepresentedAsTwosComplement, convertToTwosComplement],
+	];
+
+	for (const [label, canRepresent, convert] of representations) {
+		if (canRepresent(decimal, dataSize)) {
+			results.push({ label, bits: convert(decimal, dataSize) });
+		} else {
+			warnings.push(`${decimal} cannot be represented as ${label.toLowerCase()} in ${dataSize} bits.`);
+		}
+	}
+
+	render(results, warnings);
+});

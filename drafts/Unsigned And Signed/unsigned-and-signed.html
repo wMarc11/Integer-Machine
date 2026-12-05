@@ -1,0 +1,24 @@
+<html>
+	<head>
+		<title>Unsigned and Signed Conversion to Binary</title>
+		<script src="unsigned-and-signed.js" defer></script>
+		<link rel="stylesheet" href="unsigned-and-signed.css">
+	</head>
+	
+	<body>
+		<h1>Unsigned and Signed Conversion to Binary</h1>
+		<form id="conversion-form">
+			<label for="decimal">Decimal:</label>
+			<input type="number" name="decimal" id="decimal" required><br>
+			
+			<label for="data-size">Data size (in bits):</label>
+			<input type="number" name="data-size" id="data-size" required><br>
+			
+			<button type="submit">Convert to Binary</button>
+		</form>
+		
+		<div id="warnings-div"></div>
+
+		<div id="result-div"></div>
+	</body>
+</html>
