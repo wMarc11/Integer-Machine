@@ -356,7 +356,7 @@ function doSeqMult(multiplicand, multiplier, htmlElementArray = new HtmlElementA
 	/* if the negative version of the multiplicand cannot be represented in the same number of bits,
 	   which only happens if the multiplicand is the most negative number possible for that number
 	   of bits (example: -16 can be represented in 5 bits, but not +16) */
-	if (m.getSignBit() === negM.getSignBit()) {
+	if (m.getSignBit() === negM.getSignBit() && m.getSignBit() === 1) {
 		htmlElementArray.pushWarning("The negative version of the multiplicand (which is obtained " +
 			`by performing 2's complement) cannot be represented properly in ${nBits} bit` +
 			`${nBits > 1 ? "s" : ""}.`);
@@ -503,6 +503,38 @@ function doSeqMultOnDecimal(multiplicand, multiplier, nBits,
 	return { htmlElements: htmlElementArray.innerArray, answerInBinary, answerInDecimal };
 }
 
+/* Computes the minimum data size (in bits) needed for the multiplication to be valid.
+   The parameters should be the original multiplicand and multiplier entered
+   by the user, in either BinaryNum or BigInt form. Returns an int. */
+function computeMinAccurateDataSize(multiplicand, multiplier) {
+	let minDataSize = 0;
+
+	/* converting binary operands to BigInt and also considering their initial
+	   length in the return value of this function */
+	if (multiplicand instanceof BinaryNum) {
+		minDataSize = Math.max(minDataSize, multiplicand.bitArr.length);
+		multiplicand = convertBinToDec(multiplicand);
+	}
+	if (multiplier instanceof BinaryNum) {
+		minDataSize = Math.max(minDataSize, multiplier.bitArr.length);
+		multiplier = convertBinToDec(multiplier);
+	}
+	if (typeof multiplicand !== "bigint" || typeof multiplier !== "bigint") {
+		throw TypeError("Operands must be BigInts or BinaryNums");
+	}
+
+	/* get absolute value of multiplicand because both multiplicand and
+	   negative multiplicand are used in the process, but whichever
+	   version is positive may need to be represented in one extra bit */
+	multiplicand = absBigInt(multiplicand);
+	minDataSize = Math.max(
+		minDataSize,
+		leastBitsNeededToRepresentDec(multiplicand),
+		leastBitsNeededToRepresentDec(multiplier)
+	);
+	return minDataSize;
+}
+
 const form = document.getElementById("multiply-form");
 const warningsDiv = document.getElementById("warnings-div");
 const resultDiv = document.getElementById("result-div");
@@ -542,8 +574,16 @@ form.addEventListener("submit", (event) => {
 		}
 		doSeqMultOnBinary(multiplicand, multiplier, dataSize, htmlElementArray);
 	} else {
-		multiplicand = BigInt(multiplicand);
-		multiplier = BigInt(multiplier);
+		let operandBeingChecked;
+		try {
+			operandBeingChecked = "multiplicand";
+			multiplicand = BigInt(multiplicand);
+			operandBeingChecked = "multiplier";
+			multiplier = BigInt(multiplier);
+		} catch (error) {
+			alert(`Error with ${operandBeingChecked}: Please enter a valid decimal integer.`);
+			return;
+		}
 		doSeqMultOnDecimal(multiplicand, multiplier, dataSize, htmlElementArray);
 	}
 	const warnings = htmlElementArray.warnings;
@@ -561,10 +601,14 @@ form.addEventListener("submit", (event) => {
 			warningsDiv.appendChild(elem);
 		}
 
-		const lastWarning = document.createElement("p");
-		lastWarning.textContent = "The current inputs will likely lead to an unexpected " +
-			"result. To make sure the result is accurate, please increase the data size.";
-		warningsDiv.appendChild(lastWarning);
+		const minDataSize = computeMinAccurateDataSize(multiplicand, multiplier);
+		if (minDataSize > 1) {
+			const lastWarning = document.createElement("p");
+			lastWarning.textContent = "The current inputs will likely lead to an unexpected " +
+				"result. To make sure the result is accurate, please increase the data size " +
+				`to at least ${minDataSize} bits.`;
+			warningsDiv.appendChild(lastWarning);
+		}
 	}
 
 	resultDiv.innerHTML = "";
