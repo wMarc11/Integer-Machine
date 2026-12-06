@@ -31,7 +31,7 @@
 
 ## Screenshots
 
-Click a test case to open its screenshot.
+Test cases for the integer machine can be found below. Click a test case hyperlink to open its screenshot.
 
 ### 1. Decimal to Unsigned and Signed Binary
 
