@@ -1,4 +1,4 @@
-/* Design tokens adapted from coursera.design.md (shared look with seq-mult.css) */
+/* Design tokens adapted from coursera.design.md */
 :root {
   --primary: #0056d2;
   --primary-pressed: #0048b0;
@@ -8,8 +8,8 @@
   --callout-navy-mid: #003b8f;
   --callout-blue-bright: #3587fc;
   --ink: #0f1114;
-  --body-muted: #5b6780;
-  --body-mid: #8495b0;
+  --body-muted: #0f1114;
+  --body-mid: #0f1114;
   --hairline: #dae1ed;
   --surface-tint: #e8eef7;
   --canvas: #ffffff;
@@ -51,6 +51,7 @@ body {
 }
 
 .wordmark {
+  text-decoration: none;
   color: var(--primary);
   font-size: 20px;
   font-weight: 700;
@@ -107,7 +108,7 @@ nav {
 
 /* Empty state before the first run */
 #warnings-div:empty + #result-div:empty::before {
-  content: "Enter your operands and press Divide to see the step-by-step solution here.";
+  content: "Enter your operands and press Multiply to see the step-by-step solution here.";
   display: block;
   padding: 48px 32px;
   border: 1px dashed var(--hairline);
@@ -168,21 +169,69 @@ select {
   font-family: var(--font);
   font-size: 16px;
   line-height: 24px;
-  color: var(--ink);
+  color: #5b6780;
   background: var(--canvas);
   border: 1px solid var(--ink);
   border-radius: var(--radius-md);
   outline: none;
 }
 
+input {
+  color: var(--ink);
+}
+
+select {
+  color: var(--ink);
+}
+
 input::placeholder {
-  color: var(--body-mid);
+  color: #8495b0;
 }
 
 input:focus,
 select:focus {
   border: 2px solid var(--primary);
   padding: 11px;
+}
+
+.action-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.answer-summary {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  min-width: 0;
+}
+
+.answer-summary > div {
+  padding: 4px 12px;
+  background: var(--primary-xsoft);
+  border-radius: var(--radius-md);
+  min-width: 0;
+}
+
+.answer-summary dt {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--body-muted);
+}
+
+.answer-summary dd {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--callout-navy);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.answer-summary[hidden] {
+  display: none;
 }
 
 .button-primary {
@@ -221,10 +270,8 @@ select:focus {
   color: var(--ink);
 }
 
-#warnings-div:not(:empty)::before {
-  content: "WARNING";
-  display: block;
-  margin-bottom: 6px;
+#warnings-div h2 {
+  margin: 0 0 6px;
   font-size: 14px;
   font-weight: 700;
   line-height: 1.4;
@@ -235,6 +282,10 @@ select:focus {
   margin: 4px 0;
   font-size: 14px;
   line-height: 1.43;
+}
+
+#warnings-div p:last-child {
+  margin-top: 8px;
   color: var(--ink);
 }
 
@@ -251,10 +302,6 @@ select:focus {
 }
 
 #result-div h2 {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
   margin: 32px 0 12px;
   padding-top: 24px;
   border-top: 1px solid var(--hairline);
@@ -264,7 +311,8 @@ select:focus {
   letter-spacing: -0.1px;
 }
 
-#result-div h2.solution-title {
+/* "Solution:" heading */
+#result-div h2:first-child {
   margin-top: 0;
   padding-top: 0;
   border-top: 0;
@@ -273,97 +321,20 @@ select:focus {
   letter-spacing: -0.28px;
 }
 
-/* Pass operation tag next to the heading */
-.tag {
-  padding: 2px 10px;
-  border-radius: var(--radius-full);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.14px;
-}
-
-.tag-sub {
-  background: #fde8eb;
-  color: #a3081f;
-}
-
-.tag-add {
-  background: #e6f4e3;
-  color: #276a1a;
-}
-
 #result-div p {
-  margin: 16px 0 8px;
+  margin: 8px 0;
   font-size: 16px;
-  color: var(--ink);
+  color: var(--body-muted);
+  font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
 
-#result-div p strong {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-#result-div p.note {
-  padding: 12px 16px;
-  background: var(--surface-tint);
-  border-radius: var(--radius-md);
-}
-
-.muted {
-  color: var(--ink);
-  font-weight: 400;
-}
-
-#result-div .red {
-  color: #d30a28;
-  font-weight: 600;
-}
-
-#result-div .green {
-  color: #276a1a;
-  font-weight: 600;
-}
-
-/* Bit strings: tabular digits with a little tracking for readability */
-.bits {
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 1px;
-  font-weight: 600;
-  color: var(--callout-navy);
-}
-
-/* A and Q halves of AQ, separated by a thin line */
-.reg-a {
-  color: var(--callout-navy);
-}
-
-.reg-q {
-  margin-left: 6px;
-  padding-left: 6px;
-  border-left: 1px solid var(--body-mid);
-}
-
-/* Bit that changed in this step */
-.hl {
-  padding: 0 2px;
-  border-radius: var(--radius-xs);
-  background: #ffe38a;
-  color: var(--ink);
-}
-
-/* Temporary 0 placed by the shift, replaced in step 3 */
-.hl-temp {
-  padding: 0 2px;
-  border-radius: var(--radius-xs);
-  outline: 1px dashed var(--body-mid);
-  outline-offset: -1px;
-}
-
-/* Register rows: one-row tables with shared borders */
-#result-div table.regs {
+/* Register rows rendered as one-row tables: cells sit side by side with
+   shared borders. Long bit strings wrap inside their cell, so the card
+   grows downward instead of overflowing. */
+#result-div table {
   max-width: 100%;
-  margin: 8px 0 16px;
+  margin: 12px 0 16px;
   border-collapse: separate;
   border-spacing: 0;
   border: 1px solid var(--hairline);
@@ -371,67 +342,43 @@ select:focus {
   overflow: hidden;
 }
 
-#result-div table.regs td {
+#result-div td {
   padding: 8px 16px;
   background: var(--primary-xsoft);
   color: var(--callout-navy);
   font-size: 16px;
   font-weight: 600;
+  letter-spacing: 0.5px;
+  font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
 
-#result-div table.regs td + td {
+/* Q-1 is always a single bit: keep it on one line so the long
+   A and Q cells don't squeeze it when the data size is large */
+#result-div td:has(sub) {
+  white-space: nowrap;
+}
+
+#result-div td + td {
   border-left: 1px solid var(--hairline);
 }
 
-/* Separate tables side by side (e.g. Before / After of the shift) */
-#result-div .regs-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin: 8px 0 16px;
-}
-
-#result-div .regs-figure {
-  margin: 0;
-}
-
-#result-div .regs-figure figcaption {
-  margin-bottom: 4px;
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.14px;
-}
-
-#result-div .regs-group table.regs {
-  margin: 0;
-}
-
-/* Register rows stacked with space between them (A | Q, then AQ below) */
-#result-div .regs-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: fit-content;
-  max-width: 100%;
-  margin: 8px 0 16px;
-}
-
-#result-div .regs-stack table.regs {
-  width: 100%;
-  margin: 0;
-}
-
-/* Column-style addition */
+/* Column style used for the addition and subtraction steps. */
 #result-div table.calc {
   margin: 8px 0 16px;
+  border: 0;
+  border-radius: 0;
   border-collapse: collapse;
-  font-size: 16px;
+  overflow: visible;
 }
 
 #result-div table.calc td {
   padding: 2px 8px;
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  font-weight: 400;
+  letter-spacing: normal;
 }
 
 #result-div table.calc td:nth-child(2) {
@@ -440,13 +387,11 @@ select:focus {
 
 #result-div table.calc .op {
   width: 1.5em;
-  color: var(--ink);
   font-weight: 600;
   text-align: center;
 }
 
 #result-div table.calc .calc-label {
-  color: var(--ink);
   font-size: 14px;
 }
 
@@ -466,9 +411,10 @@ select:focus {
   overflow-wrap: anywhere;
 }
 
-#result-div h3 .answer-dec {
-  color: var(--ink);
-  font-weight: 600;
+#result-div p + h3 {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline);
 }
 
 sub {
