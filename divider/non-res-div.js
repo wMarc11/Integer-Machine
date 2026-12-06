@@ -188,13 +188,13 @@ function divide(input1, input2, input3, is_decimal) {
 
     if (/^0*$/.test(m)) throw new Error("Division by zero: the divisor cannot be 0.");
 
-    /* M is a_size bits wide and its MSb acts as the sign bit, so divisors
-       above 2^size give wrong results. */
-    const max_divisor = 1n << BigInt(q_size);
+    /* M is a_size bits wide and its MSb acts as the sign bit, so the divisor
+       must fit in size bits: at most 2^size - 1. */
+    const max_divisor = (1n << BigInt(q_size)) - 1n;
     const divisor_value = BigInt(`0b${m}`);
     if (divisor_value > max_divisor) {
         throw new Error(`The divisor ${divisor_value} is too large: ` +
-            `it cannot be above 2^${q_size} = ${max_divisor} for a ${q_size}-bit data size.`);
+            `it cannot be above 2^${q_size} - 1 = ${max_divisor} for a ${q_size}-bit data size.`);
     }
 
     if (q.length > q_size) throw new Error(`The dividend does not fit in ${q_size} bits.`);
