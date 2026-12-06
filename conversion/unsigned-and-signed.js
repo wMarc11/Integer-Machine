@@ -7,6 +7,10 @@ function withinRange(decimal, maxValue, minValue) {
 	return decimal <= maxValue && decimal >= minValue;
 }
 
+/*
+	These are functions that will tell us if the given decimal 
+	can be represented through their corresponding representations
+*/
 function canBeRepresentedAsOnesComplement(decimal, dataSize) {
 	const maxValue = 2n ** BigInt(dataSize - 1) - 1n;
 	return withinRange(decimal, maxValue, -maxValue);
@@ -25,6 +29,8 @@ function canBeRepresentedAsUnsigned(decimal, dataSize) {
 	return withinRange(decimal, 2n ** BigInt(dataSize) - 1n, 0n);
 }
 
+// This function does repeated division by dividing the value by 2 until it reaches zero. 
+// It appends the resulting remander to the bit string and returns the final string.
 function doRepeatedDivision(value) {
 	if (value === 0n) 
 		return "0";
@@ -36,6 +42,8 @@ function doRepeatedDivision(value) {
 	return bits;
 }
 
+// This function turns a decimal to its binary equivalent whilst also 
+// padding it to its appropriate bit size and it returns a string
 function toBinary(value, width) {
 	return doRepeatedDivision(value).padStart(width, "0");
 }
@@ -44,6 +52,9 @@ function invertBits(bits) {
   return [...bits].map((b) => (b === "0" ? "1" : "0")).join("");
 }
 
+/*
+	These are functions that will convert the decimal to its corresponding representation
+*/
 function convertToUnsigned(decimal, dataSize) {
 	return toBinary(decimal, dataSize);
 }
