@@ -1,0 +1,34 @@
+body {
+	font-family: sans-serif;
+	max-width: 50rem;
+	margin: 2rem auto;
+	padding: 0 1rem;
+}
+
+form label {
+	display: inline-block;
+	min-width: 16rem;
+	margin-bottom: 0.5rem;
+}
+
+#warnings-div {
+	color: #b00020;
+	margin-top: 1rem;
+}
+
+#result-div {
+	font-family: monospace;
+	white-space: pre-wrap;
+	background: #f4f4f4;
+	padding: 1rem;
+	overflow-x: auto;
+}
+
+#result-div:empty {
+	display: none;
+}
+
+.yellow { color: #a07800; font-weight: bold; }
+.red    { color: #c62828; }
+.green  { color: #2e7d32; }
+.blue   { color: #1565c0; font-weight: bold; }

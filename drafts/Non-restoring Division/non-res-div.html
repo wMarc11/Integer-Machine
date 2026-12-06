@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Non-Restoring Binary Divider</title>
+		<script src="non-res-div-web.js" defer></script>
+		<link rel="stylesheet" href="non-res-div.css">
+	</head>
+
+	<body>
+		<h1>Non-Restoring Binary Divider</h1>
+		<form id="divide-form">
+			<label for="dividend">Dividend:</label>
+			<input type="text" name="dividend" id="dividend" required><br>
+
+			<label for="divisor">Divisor:</label>
+			<input type="text" name="divisor" id="divisor" required><br>
+
+			<label for="operand-type">Operand type:</label>
+			<select name="operand-type" id="operand-type" required>
+				<option value="decimal" selected>Decimal</option>
+				<option value="binary">Binary</option>
+			</select><br>
+
+			<label for="data-size">Data size of the dividend (in bits):</label>
+			<input type="number" name="data-size" id="data-size" min="1" required><br>
+
+			<button type="submit">Divide!</button>
+		</form>
+
+		<div id="warnings-div"></div>
+
+		<pre id="result-div"></pre>
+	</body>
+</html>
