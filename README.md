@@ -3,6 +3,13 @@
 > **Deployment:** [Insert Live Website Link Here](https://your-deployment-link.vercel.app)  
 > **Video Walkthrough (5–8 mins):** [Insert YouTube Video Link Here](https://youtu.be/your-video-id)  
 
+## Members
+
+1. Bien Aouien C. Miranda
+2. Christian D. Gendrano
+3. Darryl Matthew D. Esguerra
+4. Marc Adrian V. Bobadilla
+5. Jehann Cedrick H. Abar
 
 ## Specifications
 
