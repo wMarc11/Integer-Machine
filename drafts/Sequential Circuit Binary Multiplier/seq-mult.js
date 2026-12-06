@@ -538,6 +538,9 @@ function computeMinAccurateDataSize(multiplicand, multiplier) {
 const form = document.getElementById("multiply-form");
 const warningsDiv = document.getElementById("warnings-div");
 const resultDiv = document.getElementById("result-div");
+const answerSummary = document.getElementById("answer-summary");
+const answerBinary = document.getElementById("answer-binary");
+const answerDecimal = document.getElementById("answer-decimal");
 
 form.addEventListener("submit", (event) => {
 	event.preventDefault();
@@ -561,6 +564,7 @@ form.addEventListener("submit", (event) => {
 			"much sense for 2's complement binary multiplication.");
 	}
 
+	let answers;
 	if (operandType === "binary") {
 		let operandBeingChecked;
 		try {
@@ -572,7 +576,7 @@ form.addEventListener("submit", (event) => {
 			alert(`Error with ${operandBeingChecked}: ` + error.message);
 			return;
 		}
-		doSeqMultOnBinary(multiplicand, multiplier, dataSize, htmlElementArray);
+		answers = doSeqMultOnBinary(multiplicand, multiplier, dataSize, htmlElementArray);
 	} else {
 		let operandBeingChecked;
 		try {
@@ -584,11 +588,18 @@ form.addEventListener("submit", (event) => {
 			alert(`Error with ${operandBeingChecked}: Please enter a valid decimal integer.`);
 			return;
 		}
-		doSeqMultOnDecimal(multiplicand, multiplier, dataSize, htmlElementArray);
+		answers = doSeqMultOnDecimal(multiplicand, multiplier, dataSize, htmlElementArray);
 	}
 	const warnings = htmlElementArray.warnings;
 	const htmlElements = htmlElementArray.innerArray;
 	
+	// the answer summary beside the Multiply button is optional markup
+	if (answerSummary && answerBinary && answerDecimal) {
+		answerBinary.textContent = String(answers.answerInBinary);
+		answerDecimal.textContent = String(answers.answerInDecimal);
+		answerSummary.hidden = false;
+	}
+
 	warningsDiv.innerHTML = "";
 	if (warnings.length > 0) {
 		const heading = document.createElement("h2");

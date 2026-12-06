@@ -1,34 +1,455 @@
+/* Design tokens adapted from coursera.design.md (shared look with seq-mult.css) */
+:root {
+  --primary: #0056d2;
+  --primary-pressed: #0048b0;
+  --primary-soft: #e3eeff;
+  --primary-xsoft: #f0f6ff;
+  --callout-navy: #002761;
+  --callout-navy-mid: #003b8f;
+  --callout-blue-bright: #3587fc;
+  --ink: #0f1114;
+  --body-muted: #5b6780;
+  --body-mid: #8495b0;
+  --hairline: #dae1ed;
+  --surface-tint: #e8eef7;
+  --canvas: #ffffff;
+  --warning-soft: #fff4e8;
+  --warning: #a32e00;
+
+  --radius-xs: 2px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 50px;
+
+  --font: "Source Sans 3", "Source Sans Pro", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
-	font-family: sans-serif;
-	max-width: 50rem;
-	margin: 2rem auto;
-	padding: 0 1rem;
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
-form label {
-	display: inline-block;
-	min-width: 16rem;
-	margin-bottom: 0.5rem;
+/* ---------- Top nav ---------- */
+.top-nav {
+  height: 76px;
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--hairline);
 }
 
-#warnings-div {
-	color: #b00020;
-	margin-top: 1rem;
+.wordmark {
+  color: var(--primary);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.1px;
 }
 
-#result-div {
-	font-family: monospace;
-	white-space: pre-wrap;
-	background: #f4f4f4;
-	padding: 1rem;
-	overflow-x: auto;
+nav {
+  display: flex;
+  gap: 16px;
 }
 
-#result-div:empty {
-	display: none;
+.nav-link {
+  padding: 0 8px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 40px;
+  color: var(--body-muted);
 }
 
-.yellow { color: #a07800; font-weight: bold; }
-.red    { color: #c62828; }
-.green  { color: #2e7d32; }
-.blue   { color: #1565c0; font-weight: bold; }
+.nav-link:hover {
+  color: var(--primary);
+}
+
+.nav-link.is-active {
+  color: var(--ink);
+  box-shadow: inset 0 -2px 0 var(--primary);
+}
+
+/* ---------- Page ---------- */
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 48px;
+}
+
+/* ---------- Workspace: form left, solution right ---------- */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(320px, 400px) 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* Keep the form in view while scrolling a long solution */
+.workspace .form-card {
+  position: sticky;
+  top: 24px;
+}
+
+.output {
+  min-width: 0;
+}
+
+/* Empty state before the first run */
+#warnings-div:empty + #result-div:empty::before {
+  content: "Enter your operands and press Divide to see the step-by-step solution here.";
+  display: block;
+  padding: 48px 32px;
+  border: 1px dashed var(--hairline);
+  border-radius: var(--radius-lg);
+  color: var(--body-muted);
+  font-size: 16px;
+  text-align: center;
+}
+
+.card {
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+}
+
+/* ---------- Form ---------- */
+.form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-card h1 {
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.17;
+  letter-spacing: -0.24px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+label {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.29;
+  letter-spacing: -0.042px;
+  color: var(--ink);
+}
+
+input,
+select {
+  height: 48px;
+  width: 100%;
+  padding: 12px;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink);
+  background: var(--canvas);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-md);
+  outline: none;
+}
+
+input::placeholder {
+  color: var(--body-mid);
+}
+
+input:focus,
+select:focus {
+  border: 2px solid var(--primary);
+  padding: 11px;
+}
+
+.button-primary {
+  flex-shrink: 0;
+  height: 36px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--primary);
+  color: var(--canvas);
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.43;
+  letter-spacing: 0.14px;
+  cursor: pointer;
+  transition: background-color 150ms ease-in-out;
+}
+
+.button-primary:hover,
+.button-primary:active {
+  background: var(--primary-pressed);
+}
+
+.button-primary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ---------- Warnings ---------- */
+#warnings-div:not(:empty) {
+  margin-bottom: 24px;
+  padding: 24px 32px;
+  background: var(--warning-soft);
+  border-radius: var(--radius-lg);
+  color: var(--ink);
+}
+
+#warnings-div:not(:empty)::before {
+  content: "ERROR";
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.14px;
+  color: var(--warning);
+}
+
+/* ---------- Solution ---------- */
+#result-div:not(:empty) {
+  padding: 32px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+}
+
+#result-div h2 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 32px 0 12px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.1px;
+}
+
+#result-div h2.solution-title {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+  font-size: 28px;
+  line-height: 1.14;
+  letter-spacing: -0.28px;
+}
+
+/* Pass operation tag next to the heading */
+.tag {
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14px;
+}
+
+.tag-sub {
+  background: #fde8eb;
+  color: #a3081f;
+}
+
+.tag-add {
+  background: #e6f4e3;
+  color: #276a1a;
+}
+
+#result-div p {
+  margin: 16px 0 8px;
+  font-size: 16px;
+  color: var(--body-muted);
+  overflow-wrap: anywhere;
+}
+
+#result-div p strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+#result-div p.note {
+  padding: 12px 16px;
+  background: var(--surface-tint);
+  border-radius: var(--radius-md);
+}
+
+.muted {
+  color: var(--body-muted);
+  font-weight: 400;
+}
+
+#result-div .red {
+  color: #d30a28;
+  font-weight: 600;
+}
+
+#result-div .green {
+  color: #276a1a;
+  font-weight: 600;
+}
+
+/* Bit strings: tabular digits with a little tracking for readability */
+.bits {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+  font-weight: 600;
+  color: var(--callout-navy);
+}
+
+/* A and Q halves of AQ */
+.reg-a {
+  color: var(--callout-navy);
+}
+
+.reg-q {
+  margin-left: 6px;
+  padding-left: 6px;
+  border-left: 1px solid var(--body-mid);
+  color: var(--primary);
+}
+
+/* Bit that changed in this step */
+.hl {
+  padding: 0 2px;
+  border-radius: var(--radius-xs);
+  background: #ffe38a;
+  color: var(--ink);
+}
+
+/* Temporary 0 placed by the shift, replaced in step 3 */
+.hl-temp {
+  padding: 0 2px;
+  border-radius: var(--radius-xs);
+  outline: 1px dashed var(--body-mid);
+  outline-offset: -1px;
+}
+
+/* Register rows: one-row tables with shared borders */
+#result-div table.regs {
+  max-width: 100%;
+  margin: 8px 0 16px;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+}
+
+#result-div table.regs td {
+  padding: 8px 16px;
+  background: var(--primary-xsoft);
+  color: var(--callout-navy);
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+#result-div table.regs td + td {
+  border-left: 1px solid var(--hairline);
+}
+
+/* Column-style addition */
+#result-div table.calc {
+  margin: 8px 0 16px;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+
+#result-div table.calc td {
+  padding: 2px 8px;
+}
+
+#result-div table.calc td:nth-child(2) {
+  text-align: right;
+}
+
+#result-div table.calc .op {
+  width: 1.5em;
+  color: var(--body-muted);
+  font-weight: 600;
+  text-align: center;
+}
+
+#result-div table.calc .calc-label {
+  color: var(--body-muted);
+  font-size: 14px;
+}
+
+#result-div table.calc .calc-total td:nth-child(2) {
+  border-top: 2px solid var(--ink);
+}
+
+/* Final answers: large bold text in a dark navy blue */
+#result-div h3 {
+  margin: 4px 0;
+  color: var(--callout-navy-mid);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.28px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+#result-div h3 .answer-dec {
+  color: var(--body-muted);
+  font-weight: 600;
+}
+
+sub {
+  font-size: 0.7em;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .top-nav {
+    padding: 0 24px;
+  }
+
+  .page {
+    padding: 24px;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace .form-card {
+    position: static;
+  }
+
+  #result-div:not(:empty) {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+}

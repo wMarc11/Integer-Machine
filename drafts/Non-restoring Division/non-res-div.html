@@ -1,36 +1,64 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>Non-Restoring Binary Divider</title>
-		<script src="non-res-div.js" defer></script>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
 		<link rel="stylesheet" href="non-res-div.css">
+		<script src="non-res-div.js" defer></script>
 	</head>
 
 	<body>
-		<h1>Non-Restoring Binary Divider</h1>
-		<form id="divide-form">
-			<label for="dividend">Dividend:</label>
-			<input type="text" name="dividend" id="dividend" required><br>
+		<header class="top-nav">
+			<span class="wordmark">Integer Machine</span>
+			<nav>
+				<a class="nav-link" href="../Sequential%20Circuit%20Binary%20Multiplier/seq-mult.html">Sequential Multiplier</a>
+				<a class="nav-link is-active" href="non-res-div.html" aria-current="page">Non-Restoring Divider</a>
+			</nav>
+		</header>
 
-			<label for="divisor">Divisor:</label>
-			<input type="text" name="divisor" id="divisor" required><br>
+		<main class="page">
+			<section class="workspace">
+				<form id="divide-form" class="card form-card">
+					<h1>Non-Restoring Binary Divider</h1>
 
-			<label for="operand-type">Operand type:</label>
-			<select name="operand-type" id="operand-type" required>
-				<option value="decimal" selected>Decimal</option>
-				<option value="binary">Binary</option>
-			</select><br>
+					<div class="field">
+						<label for="dividend">Dividend</label>
+						<input type="text" name="dividend" id="dividend" placeholder="e.g. 7" required>
+					</div>
 
-			<label for="data-size">Data size of the dividend (in bits):</label>
-			<input type="number" name="data-size" id="data-size" min="1" required><br>
+					<div class="field">
+						<label for="divisor">Divisor</label>
+						<input type="text" name="divisor" id="divisor" placeholder="e.g. 3" required>
+					</div>
 
-			<button type="submit">Divide!</button>
-		</form>
+					<div class="field-row">
+						<div class="field">
+							<label for="operand-type">Operand type</label>
+							<select name="operand-type" id="operand-type" required>
+								<option value="decimal" selected>Decimal</option>
+								<option value="binary">Binary</option>
+							</select>
+						</div>
 
-		<div id="warnings-div"></div>
+						<div class="field">
+							<label for="data-size">Dividend size (bits)</label>
+							<input type="number" name="data-size" id="data-size" min="1" placeholder="e.g. 4" required>
+						</div>
+					</div>
 
-		<pre id="result-div"></pre>
+					<button type="submit" class="button-primary">Divide</button>
+				</form>
+
+				<div class="output">
+					<div id="warnings-div"></div>
+
+					<div id="result-div"></div>
+				</div>
+			</section>
+		</main>
 	</body>
 </html>
