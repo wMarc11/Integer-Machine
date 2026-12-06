@@ -1,33 +1,64 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>Sequential Circuit Binary Multiplier</title>
-		<script src="seq-mult.js" defer></script>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
 		<link rel="stylesheet" href="seq-mult.css">
+		<script src="seq-mult.js" defer></script>
 	</head>
-	
-	<body>
-		<h1>Sequential Circuit Binary Multiplier</h1>
-		<form id="multiply-form">
-			<label for="multiplicand">Multiplicand:</label>
-			<input type="number" name="multiplicand" id="multiplicand" required><br>
-			
-			<label for="multiplier">Multiplier:</label>
-			<input type="number" name="multiplier" id="multiplier" required><br>
-			
-			<label for="operand-type">Operand type:</label>
-			<select name="operand-type" id="operand-type" required>
-				<option value="decimal" selected>Decimal</option>
-				<option value="binary">Binary</option>
-			</select><br>
-			
-			<label for="data-size">Data size (in bits):</label>
-			<input type="number" name="data-size" id="data-size" required><br>
-			
-			<button type="submit">Multiply!</button>
-		</form>
-		
-		<div id="warnings-div"></div>
 
-		<div id="result-div"></div>
+	<body>
+		<header class="top-nav">
+			<span class="wordmark">Integer Machine</span>
+			<nav>
+				<a class="nav-link is-active" href="seq-mult.html" aria-current="page">Sequential Multiplier</a>
+				<a class="nav-link" href="../Non-restoring%20Division/non-res-div.html">Non-Restoring Divider</a>
+			</nav>
+		</header>
+
+		<main class="page">
+			<section class="workspace">
+				<form id="multiply-form" class="card form-card">
+					<h1>Sequential Circuit Binary Multiplier</h1>
+
+					<div class="field">
+						<label for="multiplicand">Multiplicand</label>
+						<input type="number" name="multiplicand" id="multiplicand" placeholder="e.g. 13" required>
+					</div>
+
+					<div class="field">
+						<label for="multiplier">Multiplier</label>
+						<input type="number" name="multiplier" id="multiplier" placeholder="e.g. -6" required>
+					</div>
+
+					<div class="field-row">
+						<div class="field">
+							<label for="operand-type">Operand type</label>
+							<select name="operand-type" id="operand-type" required>
+								<option value="decimal" selected>Decimal</option>
+								<option value="binary">Binary</option>
+							</select>
+						</div>
+
+						<div class="field">
+							<label for="data-size">Data size (bits)</label>
+							<input type="number" name="data-size" id="data-size" min="1" placeholder="e.g. 5" required>
+						</div>
+					</div>
+
+					<button type="submit" class="button-primary">Multiply</button>
+				</form>
+
+				<div class="output">
+					<div id="warnings-div"></div>
+
+					<div id="result-div"></div>
+				</div>
+			</section>
+		</main>
 	</body>
 </html>
