@@ -1,14 +1,319 @@
-#warnings-div {
-  color: red;
+/* Design tokens adapted from coursera.design.md (shared look with seq-mult.css and non-res-div.css) */
+:root {
+  --primary: #0056d2;
+  --primary-pressed: #0048b0;
+  --primary-soft: #e3eeff;
+  --primary-xsoft: #f0f6ff;
+  --callout-navy: #002761;
+  --callout-navy-mid: #003b8f;
+  --callout-blue-bright: #3587fc;
+  --ink: #0f1114;
+  --body-muted: #5b6780;
+  --body-mid: #8495b0;
+  --hairline: #dae1ed;
+  --surface-tint: #e8eef7;
+  --canvas: #ffffff;
+  --warning-soft: #fff4e8;
+  --warning: #a32e00;
+
+  --radius-xs: 2px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 50px;
+
+  --font: "Source Sans 3", "Source Sans Pro", Arial, sans-serif;
 }
 
-table {
-  border-collapse: collapse;
-  border-spacing: 4px;
-  border: 1px solid #333;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-td {
-  border: 1px solid #333;
-  padding: 8px;
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Top nav ---------- */
+.top-nav {
+  height: 76px;
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.wordmark {
+  color: var(--primary);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.1px;
+}
+
+nav {
+  display: flex;
+  gap: 16px;
+}
+
+.nav-link {
+  padding: 0 8px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 40px;
+  color: var(--body-muted);
+}
+
+.nav-link:hover {
+  color: var(--primary);
+}
+
+.nav-link.is-active {
+  color: var(--ink);
+  box-shadow: inset 0 -2px 0 var(--primary);
+}
+
+/* ---------- Page ---------- */
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 48px;
+}
+
+/* ---------- Workspace: form left, solution right ---------- */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(320px, 400px) 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* Keep the form in view while scrolling a long solution */
+.workspace .form-card {
+  position: sticky;
+  top: 24px;
+}
+
+.output {
+  min-width: 0;
+}
+
+/* Empty state before the first run */
+#warnings-div:empty + #result-div:empty::before {
+  content: "Enter your operands and press Convert to Binary to see the representations here.";
+  display: block;
+  padding: 48px 32px;
+  border: 1px dashed var(--hairline);
+  border-radius: var(--radius-lg);
+  color: var(--body-muted);
+  font-size: 16px;
+  text-align: center;
+}
+
+.card {
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+}
+
+/* ---------- Form ---------- */
+.form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-card h1 {
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.17;
+  letter-spacing: -0.24px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+label {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.29;
+  letter-spacing: -0.042px;
+  color: var(--ink);
+}
+
+input,
+select {
+  height: 48px;
+  width: 100%;
+  padding: 12px;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink);
+  background: var(--canvas);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-md);
+  outline: none;
+}
+
+input::placeholder {
+  color: var(--body-mid);
+}
+
+input:focus,
+select:focus {
+  border: 2px solid var(--primary);
+  padding: 11px;
+}
+
+.button-primary {
+  flex-shrink: 0;
+  height: 36px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--primary);
+  color: var(--canvas);
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.43;
+  letter-spacing: 0.14px;
+  cursor: pointer;
+  transition: background-color 150ms ease-in-out;
+}
+
+.button-primary:hover,
+.button-primary:active {
+  background: var(--primary-pressed);
+}
+
+.button-primary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ---------- Warnings ---------- */
+#warnings-div:not(:empty) {
+  margin-bottom: 24px;
+  padding: 24px 32px;
+  background: var(--warning-soft);
+  border-radius: var(--radius-lg);
+  color: var(--ink);
+}
+
+#warnings-div:not(:empty)::before {
+  content: "WARNING";
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.14px;
+  color: var(--warning);
+}
+
+#warnings-div p {
+  margin: 4px 0;
+  font-size: 14px;
+  line-height: 1.43;
+}
+
+/* ---------- Results ---------- */
+/* Each representation is a <p> ("Label: bits"); together they read as
+   one bordered table, one row per representation. */
+#result-div:not(:empty) {
+  padding: 32px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+}
+
+#result-div:not(:empty)::before {
+  content: "Results:";
+  display: block;
+  margin-bottom: 16px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.28px;
+}
+
+#result-div p {
+  margin: 0;
+  padding: 12px 16px;
+  background: var(--primary-xsoft);
+  border: 1px solid var(--hairline);
+  color: var(--callout-navy);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+#result-div p + p {
+  border-top: 0;
+}
+
+#result-div p:first-child {
+  border-radius: var(--radius-xs) var(--radius-xs) 0 0;
+}
+
+#result-div p:last-child {
+  border-radius: 0 0 var(--radius-xs) var(--radius-xs);
+}
+
+#result-div p:only-child {
+  border-radius: var(--radius-xs);
+}
+
+sub {
+  font-size: 0.7em;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .top-nav {
+    padding: 0 24px;
+  }
+
+  .page {
+    padding: 24px;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace .form-card {
+    position: static;
+  }
+
+  #result-div:not(:empty) {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .field-row {
+    grid-template-columns: 1fr;
+  }
 }

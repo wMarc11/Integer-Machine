@@ -1,24 +1,50 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>Unsigned and Signed Conversion to Binary</title>
-		<script src="unsigned-and-signed.js" defer></script>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
 		<link rel="stylesheet" href="unsigned-and-signed.css">
+		<script src="unsigned-and-signed.js" defer></script>
 	</head>
-	
-	<body>
-		<h1>Unsigned and Signed Conversion to Binary</h1>
-		<form id="conversion-form">
-			<label for="decimal">Decimal:</label>
-			<input type="number" name="decimal" id="decimal" required><br>
-			
-			<label for="data-size">Data size (in bits):</label>
-			<input type="number" name="data-size" id="data-size" required><br>
-			
-			<button type="submit">Convert to Binary</button>
-		</form>
-		
-		<div id="warnings-div"></div>
 
-		<div id="result-div"></div>
+	<body>
+		<header class="top-nav">
+			<span class="wordmark">Integer Machine</span>
+			<nav>
+				<a class="nav-link is-active" href="unsigned-and-signed.html" aria-current="page">Unsigned &amp; Signed</a>
+				<a class="nav-link" href="../Sequential%20Circuit%20Binary%20Multiplier/seq-mult.html">Sequential Multiplier</a>
+				<a class="nav-link" href="../Non-restoring%20Division/non-res-div.html">Non-Restoring Divider</a>
+			</nav>
+		</header>
+
+		<main class="page">
+			<section class="workspace">
+				<form id="conversion-form" class="card form-card">
+					<h1>Unsigned and Signed Conversion to Binary</h1>
+
+					<div class="field">
+						<label for="decimal">Decimal</label>
+						<input type="number" name="decimal" id="decimal" placeholder="e.g. -5" required>
+					</div>
+
+					<div class="field">
+						<label for="data-size">Data size (bits)</label>
+						<input type="number" name="data-size" id="data-size" placeholder="e.g. 8" required>
+					</div>
+
+					<button type="submit" class="button-primary">Convert to Binary</button>
+				</form>
+
+				<div class="output">
+					<div id="warnings-div"></div>
+
+					<div id="result-div"></div>
+				</div>
+			</section>
+		</main>
 	</body>
 </html>
