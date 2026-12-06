@@ -261,6 +261,19 @@ function divide(input1, input2, input3, is_decimal) {
 }
 
 /* ---------- FORM WIRING ---------- */
+function appendHighlightedWarning(parent, text) {
+    const importantText = /(data size|positive whole number|invalid decimal|whole number|does not fit|division by zero|cannot be 0|does not fit in \d+ bits)/gi;
+    let lastIndex = 0;
+    for (const match of text.matchAll(importantText)) {
+        parent.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+        const emphasis = document.createElement("strong");
+        emphasis.textContent = match[0];
+        parent.appendChild(emphasis);
+        lastIndex = match.index + match[0].length;
+    }
+    parent.appendChild(document.createTextNode(text.slice(lastIndex)));
+}
+
 document.getElementById("divide-form").addEventListener("submit", (event) => {
     event.preventDefault();
     const form = event.target;
@@ -280,6 +293,8 @@ document.getElementById("divide-form").addEventListener("submit", (event) => {
         );
         result.innerHTML = out;
     } catch (error) {
-        warnings.textContent = error.message;
+        const message = document.createElement("p");
+        appendHighlightedWarning(message, error.message);
+        warnings.appendChild(message);
     }
 });

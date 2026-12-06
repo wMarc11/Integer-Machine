@@ -323,6 +323,17 @@ class HtmlElementArray {
 		this.pushElement("table", makeHtmlTableFromArr(arr));
 	}
 
+	pushCalculation(top, topLabel, bottom, bottomLabel, result, resultLabel) {
+		this.innerArray.push({ tag: "table", className: "calc", content: `<tbody>` +
+			`<tr><td class="op"></td><td><span class="bits">${top}</span></td>` +
+			`<td class="calc-label">${topLabel}</td></tr>` +
+			`<tr><td class="op">+</td><td><span class="bits">${bottom}</span></td>` +
+			`<td class="calc-label">${bottomLabel}</td></tr>` +
+			`<tr class="calc-total"><td class="op"></td>` +
+			`<td><span class="bits">${result}</span></td>` +
+			`<td class="calc-label">${resultLabel}</td></tr></tbody>` });
+	}
+
 	pushWarning(str) {
 		this.warnings.push(str);
 	}
@@ -389,14 +400,14 @@ function doSeqMult(multiplicand, multiplier, htmlElementArray = new HtmlElementA
 			const newA = a.add(negM);
 			htmlElementArray.pushElement("p", "Because Q<sub>0</sub>Q<sub>-1</sub> = 10, " +
 				"we set A = A - M.");
-			htmlElementArray.pushElement("p", `A - M = A + (-M) = ${a} + ${negM} = ${newA}`);
+			htmlElementArray.pushCalculation(a, "A", negM, "&minus;M", newA, "New A");
 			a = newA;
 			htmlElementArray.pushTable([`A = ${a}`, `Q = ${q}`, `Q<sub>-1</sub> = ${qSubNeg1}`]);
 		} else if (q0QNeg1 === "01") {
 			const newA = a.add(m);
 			htmlElementArray.pushElement("p", "Because Q<sub>0</sub>Q<sub>-1</sub> = 01, " +
 				"we set A = A + M.");
-			htmlElementArray.pushElement("p", `A + M = ${a} + ${m} = ${newA}`);
+			htmlElementArray.pushCalculation(a, "A", m, "M", newA, "New A");
 			a = newA;
 			htmlElementArray.pushTable([`A = ${a}`, `Q = ${q}`, `Q<sub>-1</sub> = ${qSubNeg1}`]);
 		} else {
@@ -542,6 +553,36 @@ const answerSummary = document.getElementById("answer-summary");
 const answerBinary = document.getElementById("answer-binary");
 const answerDecimal = document.getElementById("answer-decimal");
 
+function renderWarnings(warnings) {
+	warningsDiv.replaceChildren();
+	if (warnings.length === 0) {
+		return;
+	}
+
+	const heading = document.createElement("h2");
+	heading.textContent = "WARNING";
+	warningsDiv.appendChild(heading);
+
+	function appendHighlightedWarning(parent, text) {
+		const importantText = /(cannot be represented|more bits|cut off|unexpected result|increase the data size|at least \d+ bits|only 1 bit|negative version of the multiplicand|cannot be represented properly)/gi;
+		let lastIndex = 0;
+		for (const match of text.matchAll(importantText)) {
+			parent.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+			const emphasis = document.createElement("strong");
+			emphasis.textContent = match[0];
+			parent.appendChild(emphasis);
+			lastIndex = match.index + match[0].length;
+		}
+		parent.appendChild(document.createTextNode(text.slice(lastIndex)));
+	}
+
+	for (const warning of warnings) {
+		const paragraph = document.createElement("p");
+		appendHighlightedWarning(paragraph, warning);
+		warningsDiv.appendChild(paragraph);
+	}
+}
+
 form.addEventListener("submit", (event) => {
 	event.preventDefault();
 	
@@ -557,14 +598,6 @@ form.addEventListener("submit", (event) => {
 		return;
 	}
 
-	const htmlElementArray = new HtmlElementArray();
-
-	if (dataSize === 1) {
-		htmlElementArray.pushWarning("Having a data size of only 1 bit does not make " +
-			"much sense for 2's complement binary multiplication.");
-	}
-
-	let answers;
 	if (operandType === "binary") {
 		let operandBeingChecked;
 		try {
@@ -576,7 +609,6 @@ form.addEventListener("submit", (event) => {
 			alert(`Error with ${operandBeingChecked}: ` + error.message);
 			return;
 		}
-		answers = doSeqMultOnBinary(multiplicand, multiplier, dataSize, htmlElementArray);
 	} else {
 		let operandBeingChecked;
 		try {
@@ -588,8 +620,27 @@ form.addEventListener("submit", (event) => {
 			alert(`Error with ${operandBeingChecked}: Please enter a valid decimal integer.`);
 			return;
 		}
+	}
+
+	const minDataSize = Math.max(2, computeMinAccurateDataSize(multiplicand, multiplier));
+	if (dataSize < minDataSize) {
+		if (answerSummary) {
+			answerSummary.hidden = true;
+		}
+		resultDiv.replaceChildren();
+		renderWarnings([`The allocated data size is too small for these inputs. ` +
+			`Increase it to at least ${minDataSize} bits before multiplying.`]);
+		return;
+	}
+
+	const htmlElementArray = new HtmlElementArray();
+	let answers;
+	if (operandType === "binary") {
+		answers = doSeqMultOnBinary(multiplicand, multiplier, dataSize, htmlElementArray);
+	} else {
 		answers = doSeqMultOnDecimal(multiplicand, multiplier, dataSize, htmlElementArray);
 	}
+
 	const warnings = htmlElementArray.warnings;
 	const htmlElements = htmlElementArray.innerArray;
 	
@@ -600,27 +651,7 @@ form.addEventListener("submit", (event) => {
 		answerSummary.hidden = false;
 	}
 
-	warningsDiv.innerHTML = "";
-	if (warnings.length > 0) {
-		const heading = document.createElement("h2");
-		heading.textContent = "WARNING";
-		warningsDiv.appendChild(heading);
-
-		for (const warning of warnings) {
-			const elem = document.createElement("p");
-			elem.textContent = warning;
-			warningsDiv.appendChild(elem);
-		}
-
-		const minDataSize = computeMinAccurateDataSize(multiplicand, multiplier);
-		if (minDataSize > 1) {
-			const lastWarning = document.createElement("p");
-			lastWarning.textContent = "The current inputs will likely lead to an unexpected " +
-				"result. To make sure the result is accurate, please increase the data size " +
-				`to at least ${minDataSize} bits.`;
-			warningsDiv.appendChild(lastWarning);
-		}
-	}
+	renderWarnings(warnings);
 
 	resultDiv.innerHTML = "";
 	const heading = document.createElement("h2");
@@ -629,6 +660,9 @@ form.addEventListener("submit", (event) => {
 	for (const htmlObj of htmlElements) {
 		const { tag, content } = htmlObj;
 		const elem = document.createElement(tag);
+		if (htmlObj.className) {
+			elem.className = htmlObj.className;
+		}
 		elem.innerHTML = content;
 		resultDiv.appendChild(elem);
 	}

@@ -13,8 +13,8 @@
   --hairline: #dae1ed;
   --surface-tint: #e8eef7;
   --canvas: #ffffff;
-  --warning-soft: #fff4e8;
-  --warning: #a32e00;
+  --warning-soft: #f6f4ee;
+  --warning: #ed1708;
 
   --radius-xs: 2px;
   --radius-md: 8px;
@@ -215,20 +215,32 @@ select:focus {
 /* ---------- Warnings ---------- */
 #warnings-div:not(:empty) {
   margin-bottom: 24px;
-  padding: 24px 32px;
-  background: var(--warning-soft);
-  border-radius: var(--radius-lg);
+  padding: 0;
+  background: transparent;
+  border: 0;
   color: var(--ink);
 }
 
 #warnings-div:not(:empty)::before {
-  content: "ERROR";
+  content: "WARNING";
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.14px;
+  line-height: 1.4;
   color: var(--warning);
+}
+
+#warnings-div p {
+  margin: 4px 0;
+  font-size: 14px;
+  line-height: 1.43;
+  color: var(--ink);
+}
+
+#warnings-div strong {
+  color: var(--ink);
+  font-weight: 700;
 }
 
 /* ---------- Solution ---------- */
@@ -283,7 +295,7 @@ select:focus {
 #result-div p {
   margin: 16px 0 8px;
   font-size: 16px;
-  color: var(--body-muted);
+  color: var(--ink);
   overflow-wrap: anywhere;
 }
 
@@ -299,7 +311,7 @@ select:focus {
 }
 
 .muted {
-  color: var(--body-muted);
+  color: var(--ink);
   font-weight: 400;
 }
 
@@ -386,7 +398,7 @@ select:focus {
 
 #result-div .regs-figure figcaption {
   margin-bottom: 4px;
-  color: var(--body-muted);
+  color: var(--ink);
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.14px;
@@ -428,13 +440,13 @@ select:focus {
 
 #result-div table.calc .op {
   width: 1.5em;
-  color: var(--body-muted);
+  color: var(--ink);
   font-weight: 600;
   text-align: center;
 }
 
 #result-div table.calc .calc-label {
-  color: var(--body-muted);
+  color: var(--ink);
   font-size: 14px;
 }
 
@@ -455,7 +467,7 @@ select:focus {
 }
 
 #result-div h3 .answer-dec {
-  color: var(--body-muted);
+  color: var(--ink);
   font-weight: 600;
 }
 

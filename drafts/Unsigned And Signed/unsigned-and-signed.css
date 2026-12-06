@@ -13,8 +13,8 @@
   --hairline: #dae1ed;
   --surface-tint: #e8eef7;
   --canvas: #ffffff;
-  --warning-soft: #fff4e8;
-  --warning: #a32e00;
+  --warning-soft: #f6f4ee;
+  --warning: #ed1708;
 
   --radius-xs: 2px;
   --radius-md: 8px;
@@ -215,19 +215,19 @@ select:focus {
 /* ---------- Warnings ---------- */
 #warnings-div:not(:empty) {
   margin-bottom: 24px;
-  padding: 24px 32px;
-  background: var(--warning-soft);
-  border-radius: var(--radius-lg);
+  padding: 0;
+  background: transparent;
+  border: 0;
   color: var(--ink);
 }
 
 #warnings-div:not(:empty)::before {
   content: "WARNING";
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.14px;
+  line-height: 1.4;
   color: var(--warning);
 }
 
@@ -235,6 +235,12 @@ select:focus {
   margin: 4px 0;
   font-size: 14px;
   line-height: 1.43;
+  color: var(--ink);
+}
+
+#warnings-div strong {
+  color: var(--ink);
+  font-weight: 700;
 }
 
 /* ---------- Results ---------- */

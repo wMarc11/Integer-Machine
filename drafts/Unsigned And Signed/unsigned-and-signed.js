@@ -69,11 +69,24 @@ const form = document.getElementById("conversion-form");
 const warningsDiv = document.getElementById("warnings-div");
 const resultDiv = document.getElementById("result-div");
 
+function appendHighlightedWarning(parent, text) {
+	const importantText = /(must be a whole number|at least \d+|cannot be represented|whole number)/gi;
+	let lastIndex = 0;
+	for (const match of text.matchAll(importantText)) {
+		parent.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+		const emphasis = document.createElement("strong");
+		emphasis.textContent = match[0];
+		parent.appendChild(emphasis);
+		lastIndex = match.index + match[0].length;
+	}
+	parent.appendChild(document.createTextNode(text.slice(lastIndex)));
+}
+
 function render(results, warnings) {
 	warningsDiv.replaceChildren(
 		...warnings.map((w) => {
 			const p = document.createElement("p");
-			p.textContent = w;
+			appendHighlightedWarning(p, w);
 			return p;
 		})
 	);

@@ -8,13 +8,13 @@
   --callout-navy-mid: #003b8f;
   --callout-blue-bright: #3587fc;
   --ink: #0f1114;
-  --body-muted: #5b6780;
-  --body-mid: #8495b0;
+  --body-muted: #0f1114;
+  --body-mid: #0f1114;
   --hairline: #dae1ed;
   --surface-tint: #e8eef7;
   --canvas: #ffffff;
-  --warning-soft: #fff4e8;
-  --warning: #a32e00;
+  --warning-soft: #f6f4ee;
+  --warning: #ed1708;
 
   --radius-xs: 2px;
   --radius-md: 8px;
@@ -168,15 +168,23 @@ select {
   font-family: var(--font);
   font-size: 16px;
   line-height: 24px;
-  color: var(--ink);
+  color: #5b6780;
   background: var(--canvas);
   border: 1px solid var(--ink);
   border-radius: var(--radius-md);
   outline: none;
 }
 
+input {
+  color: var(--ink);
+}
+
+select {
+  color: var(--ink);
+}
+
 input::placeholder {
-  color: var(--body-mid);
+  color: #8495b0;
 }
 
 input:focus,
@@ -255,17 +263,17 @@ select:focus {
 /* ---------- Warnings ---------- */
 #warnings-div:not(:empty) {
   margin-bottom: 24px;
-  padding: 24px 32px;
-  background: var(--warning-soft);
-  border-radius: var(--radius-lg);
+  padding: 0;
+  background: transparent;
+  border: 0;
   color: var(--ink);
 }
 
 #warnings-div h2 {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.14px;
+  line-height: 1.4;
   color: var(--warning);
 }
 
@@ -276,8 +284,13 @@ select:focus {
 }
 
 #warnings-div p:last-child {
-  margin-top: 12px;
-  color: var(--body-muted);
+  margin-top: 8px;
+  color: var(--ink);
+}
+
+#warnings-div strong {
+  color: var(--ink);
+  font-weight: 700;
 }
 
 /* ---------- Solution ---------- */
@@ -347,6 +360,42 @@ select:focus {
 
 #result-div td + td {
   border-left: 1px solid var(--hairline);
+}
+
+/* Column style used for the addition and subtraction steps. */
+#result-div table.calc {
+  margin: 8px 0 16px;
+  border: 0;
+  border-radius: 0;
+  border-collapse: collapse;
+  overflow: visible;
+}
+
+#result-div table.calc td {
+  padding: 2px 8px;
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+#result-div table.calc td:nth-child(2) {
+  text-align: right;
+}
+
+#result-div table.calc .op {
+  width: 1.5em;
+  font-weight: 600;
+  text-align: center;
+}
+
+#result-div table.calc .calc-label {
+  font-size: 14px;
+}
+
+#result-div table.calc .calc-total td:nth-child(2) {
+  border-top: 2px solid var(--ink);
 }
 
 /* Final answers: large bold text in a dark navy blue */
