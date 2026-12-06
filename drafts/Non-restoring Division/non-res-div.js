@@ -34,9 +34,22 @@ function aqBits(aq, a_size, highlightLast = false) {
 }
 
 /* One-row register table: cells are [label, valueHtml] pairs */
-function regs(cells) {
+function regsTable(cells) {
     const tds = cells.map(([label, value]) => `<td>${label} = ${value}</td>`).join("");
-    return log(`<table class="regs"><tbody><tr>${tds}</tr></tbody></table>`);
+    return `<table class="regs"><tbody><tr>${tds}</tr></tbody></table>`;
+}
+
+function regs(cells) {
+    log(regsTable(cells));
+}
+
+/* Several register tables side by side, with space between them.
+   Each item is [caption, cells]; the caption sits above its table. */
+function regsGroup(...items) {
+    const figures = items.map(([caption, cells]) =>
+        `<figure class="regs-figure"><figcaption>${caption}</figcaption>${regsTable(cells)}</figure>`
+    ).join("");
+    log(`<div class="regs-group">${figures}</div>`);
 }
 
 /* Column-style addition: top + bottom = result */
@@ -80,21 +93,21 @@ function printSum(a, m, is_neg = 0) {
     }
 }
 
+/* A and Q side by side, with the combined AQ in its own row below them */
 function printAQ(aq, a_size) {
-    regs([
-        ["A", bits(aq.slice(0, a_size))],
-        ["Q", bits(aq.slice(a_size))],
-        ["AQ", aqBits(aq, a_size)],
-    ]);
+    log(`<div class="regs-stack">` +
+        regsTable([["A", bits(aq.slice(0, a_size))], ["Q", bits(aq.slice(a_size))]]) +
+        regsTable([["AQ", aqBits(aq, a_size)]]) +
+        `</div>`);
 }
 
 function printShift(old_aq, new_aq, a_size) {
     para("Shift AQ left by 1 bit. " +
         "A 0 is placed in the LSb of Q for now.");
-    regs([
-        ["Before", aqBits(old_aq, a_size)],
-        ["After", aqBits(new_aq, a_size, true)],
-    ]);
+    regsGroup(
+        ["Before", [["AQ", aqBits(old_aq, a_size)]]],
+        ["After", [["AQ", aqBits(new_aq, a_size, true)]]],
+    );
 }
 
 function printComplementA(aq, a_size) {

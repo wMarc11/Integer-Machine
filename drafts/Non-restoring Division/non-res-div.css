@@ -321,7 +321,7 @@ select:focus {
   color: var(--callout-navy);
 }
 
-/* A and Q halves of AQ */
+/* A and Q halves of AQ, separated by a thin line */
 .reg-a {
   color: var(--callout-navy);
 }
@@ -330,7 +330,6 @@ select:focus {
   margin-left: 6px;
   padding-left: 6px;
   border-left: 1px solid var(--body-mid);
-  color: var(--primary);
 }
 
 /* Bit that changed in this step */
@@ -371,6 +370,45 @@ select:focus {
 
 #result-div table.regs td + td {
   border-left: 1px solid var(--hairline);
+}
+
+/* Separate tables side by side (e.g. Before / After of the shift) */
+#result-div .regs-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 8px 0 16px;
+}
+
+#result-div .regs-figure {
+  margin: 0;
+}
+
+#result-div .regs-figure figcaption {
+  margin-bottom: 4px;
+  color: var(--body-muted);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.14px;
+}
+
+#result-div .regs-group table.regs {
+  margin: 0;
+}
+
+/* Register rows stacked with space between them (A | Q, then AQ below) */
+#result-div .regs-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 8px 0 16px;
+}
+
+#result-div .regs-stack table.regs {
+  width: 100%;
+  margin: 0;
 }
 
 /* Column-style addition */
