@@ -187,6 +187,16 @@ function divide(input1, input2, input3, is_decimal) {
     let neg_m = twosComplement(m, a_size);
 
     if (/^0*$/.test(m)) throw new Error("Division by zero: the divisor cannot be 0.");
+
+    /* M is a_size bits wide and its MSb acts as the sign bit, so divisors
+       above 2^size give wrong results. */
+    const max_divisor = 1n << BigInt(q_size);
+    const divisor_value = BigInt(`0b${m}`);
+    if (divisor_value > max_divisor) {
+        throw new Error(`The divisor ${divisor_value} is too large: ` +
+            `it cannot be above 2^${q_size} = ${max_divisor} for a ${q_size}-bit data size.`);
+    }
+
     if (q.length > q_size) throw new Error(`The dividend does not fit in ${q_size} bits.`);
     if (m.length > a_size) throw new Error(`The divisor does not fit in ${a_size} bits.`);
 
@@ -262,7 +272,7 @@ function divide(input1, input2, input3, is_decimal) {
 
 /* ---------- FORM WIRING ---------- */
 function appendHighlightedWarning(parent, text) {
-    const importantText = /(data size|positive whole number|invalid decimal|whole number|does not fit|division by zero|cannot be 0|does not fit in \d+ bits)/gi;
+    const importantText = /(data size|positive whole number|invalid decimal|whole number|does not fit|division by zero|cannot be 0|does not fit in \d+ bits|too large)/gi;
     let lastIndex = 0;
     for (const match of text.matchAll(importantText)) {
         parent.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
