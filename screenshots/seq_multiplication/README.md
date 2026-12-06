@@ -8,7 +8,7 @@ For these normal cases:
 - If the operand type is decimal, the multiplicand and multiplier can be converted to binary 2's complement within the number of bits specified by the data size.
 
 | \# | Test case description | Multiplicand | Multiplier | Operand type | Data size (in bits) | Expected result | Result | Pass or Fail | Notes |
-| :---- | :---- | ----: | ----: | :---- | ----: | :---- | :---- | :---- | :---- |
+| ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
 | N1 | Positive x positive (binary input) | 0011 | 0010 | Binary | 4 | 00000110 (decimal: 6\) | 00000110 (decimal: 6\) | P |  |
 | N2 | Positive x negative (binary input) | 01100 | 11101 | Binary | 5 | 1111011100 (decimal: \-36) | 1111011100 (decimal: \-36) | P |  |
 | N3 | Negative x positive (binary input) | 101111 | 000101 | Binary | 6 | 111110101011 (decimal: \-85) | 111110101011 (decimal: \-85) | P |  |
@@ -20,21 +20,23 @@ For these normal cases:
 
 ## Special cases
 
+Note: Some numbers in the table below have spaces between digits. These spaces are purely there for formatting reasons, and in the actual tests, there are no spaces.
+
 | \# | Test case description | Multiplicand | Multiplier | Operand type | Data size (in bits) | Expected result | Result | Pass or Fail | Notes |
-| :---- | :---- | ----: | ----: | :---- | ----: | :---- | :---- | :---- | :---- |
+| ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
 | S1 | Multiplicand is 0 | 00000 | 00111 | Binary | 5 | 0000000000 (decimal: 0\) | 0000000000 (decimal: 0\) | P |  |
 | S2 | Multiplier is 0 | 00111 | 00000 | Binary | 5 | 0000000000 (decimal: 0\) | 0000000000 (decimal: 0\) | P |  |
 | S3 | Both multiplicand and multiplier are 0 | 00000 | 00000 | Binary | 5 | 0000000000 (decimal: 0\) | 0000000000 (decimal: 0\) | P |  |
 | S4 | Binary input \- multiplicand has less bits than the specified data size | 110 | 00101 | Binary | 5 | 1111110110 (decimal: \-10) | 1111110110 (decimal: \-10) | P |  |
 | S5 | Binary input \- multiplier has less bits than the specified data size | 00101 | 110 | Binary | 5 | 1111110110 (decimal: \-10) | 1111110110 (decimal: \-10) | P |  |
 | S6 | Binary input \- both multiplier and multiplicand have less bits than the specified data size | 101 | 110 | Binary | 5 | 0000000110 (decimal: 6\) | 0000000110 (decimal: 6\) | P |  |
-| S7 | Input that is more than 64 bits (binary input) | 11111110010011110101001001100011000100011101010111010111001001001101010110111010101010010111100010011000001110110110001101101001 | 11011101110000000001001011111000101001111000011001010101100001000100010101101101000001000100101111000001111101001001010000010100 | Binary | 128 | 0000000000111001111000110001101000101110011001001100011011100100110110011111101010100111110001100010011100000011100111011100011001110011001110000110000110111011110010011010000100000101000011000011010111101101100101111011111000100011001100000111100000110100 (decimal: 102277684957525351626082528291800747125362328520194099953804867858919880756\) | 0000000000111001111000110001101000101110011001001100011011100100110110011111101010100111110001100010011100000011100111011100011001110011001110000110000110111011110010011010000100000101000011000011010111101101100101111011111000100011001100000111100000110100 (decimal: 102277684957525351626082528291800747125362328520194099953804867858919880756\) | P |  |
-| S8 | Input that is more than 64 bits (decimal input) | 3000000000000000000000000000000 | \-5000000000000000000000000000000 | Decimal | 128 | 1111111111111111111111111111111111111111111111111111011010101010010111001011010011000100100111011111011111111101111101001110010001100001001111100001111101100011010011100000110010000011010010000001000000000000000000000000000000000000000000000000000000000000 (decimal: \-15000000000000000000000000000000000000000000000000000000000000) | 1111111111111111111111111111111111111111111111111111011010101010010111001011010011000100100111011111011111111101111101001110010001100001001111100001111101100011010011100000110010000011010010000001000000000000000000000000000000000000000000000000000000000000 (decimal: \-15000000000000000000000000000000000000000000000000000000000000) | P |  |
+| S7 | Input that is more than 64 bits (binary input) | 1111111001001111 0101001001100011 0001000111010101 1101011100100100 1101010110111010 1010100101111000 1001100000111011 0110001101101001 | 1101110111000000 0001001011111000 1010011110000110 0101010110000100 0100010101101101 0000010001001011 1100000111110100 1001010000010100 | Binary | 128 | 0000000000111001 1110001100011010 0010111001100100 1100011011100100 1101100111111010 1010011111000110 0010011100000011 1001110111000110 0111001100111000 0110000110111011 1100100110100001 0000010100001100 0011010111101101 1001011110111110 0010001100110000 0111100000110100 (decimal: 10227768495 7525351626082528 2918007471253623 2852019409995380 4867858919880756\) | 0000000000111001 1110001100011010 0010111001100100 1100011011100100 1101100111111010 1010011111000110 0010011100000011 1001110111000110 0111001100111000 0110000110111011 1100100110100001 0000010100001100 0011010111101101 1001011110111110 0010001100110000 0111100000110100 (decimal: 10227768495 7525351626082528 2918007471253623 2852019409995380 4867858919880756\) | P |  |
+| S8 | Input that is more than 64 bits (decimal input) | 300000000000000 0000000000000000 | \-500000000000000 0000000000000000 | Decimal | 128 | 1111111111111111 1111111111111111 1111111111111111 1111011010101010 0101110010110100 1100010010011101 1111011111111101 1111010011100100 0110000100111110 0001111101100011 0100111000001100 1000001101001000 0001000000000000 0000000000000000 0000000000000000 0000000000000000 (decimal: \-15000000000000 0000000000000000 0000000000000000 0000000000000000) | 1111111111111111 1111111111111111 1111111111111111 1111011010101010 0101110010110100 1100010010011101 1111011111111101 1111010011100100 0110000100111110 0001111101100011 0100111000001100 1000001101001000 0001000000000000 0000000000000000 0000000000000000 0000000000000000 (decimal: \-15000000000000 0000000000000000 0000000000000000 0000000000000000) | P |  |
 
 ## Edge cases
 
 | \# | Test case description | Multiplicand | Multiplier | Operand type | Data size (in bits) | Expected result | Result | Pass or Fail | Notes |
-| :---- | :---- | ----: | ----: | :---- | ----: | :---- | :---- | :---- | :---- |
+| ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
 | E1 | Multiplicand is the largest positive number that can be represented in the number of bits specified | 01111 | 00001 | Binary | 5 | 0000001111 (decimal: 15\) | 0000001111 (decimal: 15\) | P | If the multiplicand is set to the negative number with the highest magnitude that can be represented in the number of bits specified, the result will be invalid because its positive counterpart cannot be represented in that many bits (for example, you can represent \-128 in 8 bits, but not \+128). |
 | E2 | Multiplier is the largest positive number that can be represented in the number of bits specified | 00001 | 01111 | Binary | 5 | 0000001111 (decimal: 15\) | 0000001111 (decimal: 15\) | P |  |
 | E3 | Multiplier is the negative number with the largest magnitude that can be represented in the number of bits specified | 00001 | 10000 | Binary | 5 | 1111110000 (decimal: \-16) | 1111110000 (decimal: \-16) | P |  |
@@ -44,7 +46,7 @@ For these normal cases:
 ## Invalid inputs
 
 | \# | Test case description | Multiplicand | Multiplier | Operand type | Data size (in bits) | Expected result | Result | Pass or Fail | Notes |
-| :---- | :---- | ----: | ----: | :---- | ----: | :---- | :---- | :---- | :---- |
+| ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
 | X1 | Multiplicand can be represented within the number of bits specified, but its 2's complement cannot | \-16 | 5 | Decimal | 5 | Invalid input | Invalid input, with error message saying "The allocated data size is too small for these inputs." | P | \-16 can be represented in 5 bits (10000), but \+16 cannot be represented in 5 bits. That makes this invalid because you would not get a valid answer when subtracting the multiplicand if you limit the operands to only 5 bits. |
 | X2 | Binary input \- multiplicand is more bits than the specified data size | 010000 | 00001 | Binary | 5 | Invalid input | Invalid input, with error message saying "The allocated data size is too small for these inputs." | P |  |
 | X3 | Binary input \- multiplier is more bits than the specified data size | 00001 | 101111 | Binary | 5 | Invalid input | Invalid input, with error message saying "The allocated data size is too small for these inputs." | P |  |
