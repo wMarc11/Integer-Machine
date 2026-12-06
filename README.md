@@ -1,7 +1,7 @@
 # Case Project #2: Computing Machine  |  Machine 1 (Integer Machine)
 
 > **Deployment:** [integer-machine.vercel.app](https://integer-machine.vercel.app)  
-> **Video Walkthrough (5–8 mins):** [youtu.be/jXFsY_TT4_s](https://youtu.be/jXFsY_TT4_s)  
+> **Video Walkthrough:** [youtu.be/jXFsY_TT4_s](https://youtu.be/jXFsY_TT4_s)  
 
 ## Members
 
